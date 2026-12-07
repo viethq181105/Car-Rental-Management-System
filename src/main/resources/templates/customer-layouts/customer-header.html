@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<header th:fragment="header" class="admin-header">
+
+    <div class="admin-header-left">
+        <button type="button" class="admin-header-toggle" id="sidebarToggle">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="admin-search d-none d-md-block">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" placeholder="Search cars, rentals...">
+        </div>
+    </div>
+
+    <div class="admin-header-right">
+
+        <div class="dropdown">
+            <a href="#" class="admin-header-user dropdown-toggle"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="avatar bg-primary text-white">C</div>
+                <div class="info d-none d-sm-block">
+                    <div class="name" th:text="${#authentication != null ? #authentication.name : 'Customer'}">Customer</div>
+                    <div class="role">Customer</div>
+                </div>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                <li>
+                    <a class="dropdown-item py-2" th:href="@{/customer/profile}">
+                        <i class="bi bi-person me-2 text-secondary"></i>
+                        My Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item py-2" th:href="@{/customer/cars}">
+                        <i class="bi bi-car-front me-2 text-secondary"></i>
+                        Browse Cars
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item py-2" th:href="@{/customer/rentals}">
+                        <i class="bi bi-clock-history me-2 text-secondary"></i>
+                        Rental History
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="dropdown-item">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</header>
+
+</body>
+</html>

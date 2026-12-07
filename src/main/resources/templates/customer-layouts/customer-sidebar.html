@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside th:fragment="sidebar" class="admin-sidebar" id="customerSidebar">
+
+    <div class="admin-sidebar-brand">
+        <a th:href="@{/customer/cars}" href="/customer/cars"
+           class="text-decoration-none d-flex align-items-center gap-2">
+
+            <span class="brand-icon">
+                <i class="bi bi-car-front-fill"></i>
+            </span>
+
+            <span class="brand-text">
+                FU Car Renting
+                <small>Customer Portal</small>
+            </span>
+        </a>
+    </div>
+
+    <div class="admin-sidebar-nav">
+
+        <span class="admin-nav-label">Services</span>
+
+        <a th:href="@{/customer/cars}" href="/customer/cars"
+           class="admin-nav-item">
+            <i class="bi bi-car-front-fill"></i>
+            <span>Browse Cars</span>
+        </a>
+
+        <a th:href="@{/customer/rentals/new}" href="/customer/rentals/new"
+           class="admin-nav-item">
+            <i class="bi bi-calendar-plus-fill"></i>
+            <span>Rent Cars</span>
+        </a>
+
+        <a th:href="@{/customer/rentals}" href="/customer/rentals"
+           class="admin-nav-item">
+            <i class="bi bi-clock-history"></i>
+            <span>Rental History</span>
+        </a>
+
+        <span class="admin-nav-label mt-2">Account</span>
+
+        <a th:href="@{/customer/profile}" href="/customer/profile"
+           class="admin-nav-item">
+            <i class="bi bi-person-fill"></i>
+            <span>My Profile</span>
+        </a>
+
+        <a th:href="@{/customer/profile/edit}" href="/customer/profile/edit"
+           class="admin-nav-item">
+            <i class="bi bi-pencil-square"></i>
+            <span>Edit Profile</span>
+        </a>
+
+    </div>
+
+    <div class="admin-sidebar-footer">
+    </div>
+
+</aside>
+
+</body>
+</html>

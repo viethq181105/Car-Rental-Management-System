@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin-layouts/admin-layout}">
+
+<body>
+<section layout:fragment="content">
+
+    <div class="mb-4">
+        <h2 class="mb-1" th:text="${pageTitle}">Review Form</h2>
+        <p class="text-muted mb-0">Enter customer review information</p>
+    </div>
+
+    <div class="admin-card">
+        <form th:object="${review}"
+              th:action="${reviewId == null} ? @{/reviews/create} : @{/reviews/edit/{id}(id=${reviewId})}"
+              method="post">
+
+            <div class="row g-3">
+
+                <div class="col-12">
+                    <label class="form-label">Car Rental Transaction</label>
+                    <select th:field="*{carRentId}"
+                            class="form-select"
+                            th:classappend="${#fields.hasErrors('carRentId')} ? 'is-invalid'">
+
+                        <option value="">-- Select Rental Transaction --</option>
+
+                        <option th:each="rental : ${rentals}"
+                                th:value="${rental.carRentId}"
+                                th:text="${'Rental #' + rental.carRentId
+                                    + ' - ' + rental.customer.fullName
+                                    + ' - ' + rental.car.carName}">
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('carRentId')}"
+                         th:errors="*{carRentId}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Rating</label>
+                    <select th:field="*{reviewStar}"
+                            class="form-select"
+                            th:classappend="${#fields.hasErrors('reviewStar')} ? 'is-invalid'">
+                        <option value="">-- Select Rating --</option>
+                        <option value="1">1 Star</option>
+                        <option value="2">2 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="5">5 Stars</option>
+                    </select>
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('reviewStar')}"
+                         th:errors="*{reviewStar}"></div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Comment</label>
+                    <textarea th:field="*{comment}"
+                              rows="4"
+                              class="form-control"
+                              th:classappend="${#fields.hasErrors('comment')} ? 'is-invalid'"
+                              placeholder="Enter customer feedback..."></textarea>
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('comment')}"
+                         th:errors="*{comment}"></div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a th:href="@{/reviews}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+
+        </form>
+    </div>
+
+</section>
+</body>
+</html>

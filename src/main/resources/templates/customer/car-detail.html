@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{customer-layouts/customer-layout}">
+<head>
+    <title>Car Details</title>
+</head>
+
+<body>
+<section layout:fragment="content">
+
+    <div class="admin-page-heading mb-4">
+        <div>
+            <h2 class="mb-1">Car Information</h2>
+            <p class="text-muted mb-0">Detailed specifications of the selected vehicle</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/customer/cars}">
+                <i class="bi bi-arrow-left me-1"></i> Back to Cars
+            </a>
+            <a class="btn btn-primary" th:href="@{/customer/rentals/new}">
+                <i class="bi bi-calendar-plus me-1"></i> Rent This Car
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="admin-card">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div>
+                        <span class="badge bg-primary mb-2" th:text="${car.producerName()}">Brand</span>
+                        <h3 class="mb-0 text-primary" th:text="${car.carName()}">Car Name</h3>
+                    </div>
+                    <span class="badge bg-success fs-6 px-3 py-2" th:text="${car.status()}">ACTIVE</span>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <table class="table table-borderless mb-0">
+                            <tbody>
+                            <tr>
+                                <th class="text-muted" style="width: 40%">Model Year:</th>
+                                <td class="fw-bold" th:text="${car.carModelYear()}">2023</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Color:</th>
+                                <td class="fw-bold" th:text="${car.color()}">Black</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Capacity:</th>
+                                <td class="fw-bold" th:text="${car.capacity()} + ' Seats'">5 Seats</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-md-6">
+                        <table class="table table-borderless mb-0">
+                            <tbody>
+                            <tr>
+                                <th class="text-muted" style="width: 40%">Daily Price:</th>
+                                <td>
+                                    <span class="text-success fw-bold fs-5"
+                                          th:text="${#numbers.formatDecimal(car.rentPrice(), 0, 'COMMA', 0, 'POINT')} + ' VND'">1,000,000 VND</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Status:</th>
+                                <td>
+                                    <span class="badge bg-info text-dark" th:text="${car.status()}">Active</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-light p-3 rounded mb-4">
+                    <h6 class="text-secondary fw-bold mb-2">
+                        <i class="bi bi-card-text me-1"></i> Description
+                    </h6>
+                    <p class="mb-0 text-dark" th:text="${car.description()}">Car description details...</p>
+                </div>
+
+                <div class="d-flex justify-content-between pt-3 border-top">
+                    <a class="btn btn-outline-secondary" th:href="@{/customer/cars}">
+                        <i class="bi bi-chevron-left me-1"></i> Back to Fleet
+                    </a>
+                    <a class="btn btn-primary px-4" th:href="@{/customer/rentals/new}">
+                        <i class="bi bi-check-circle me-1"></i> Proceed to Rent
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

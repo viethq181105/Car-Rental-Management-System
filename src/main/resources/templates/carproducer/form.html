@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin-layouts/admin-layout}">
+
+<head>
+    <title th:text="${pageTitle}">Car Producer Form</title>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+    <div class="mb-4">
+        <h2 th:text="${pageTitle}">Car Producer Form</h2>
+        <p class="text-muted mb-0">
+            Enter car producer information below.
+        </p>
+    </div>
+
+    <div class="admin-form">
+
+        <form th:object="${producer}"
+              th:action="${producerId == null}
+                  ? @{/car-producers/create}
+                  : @{/car-producers/edit/{id}(id=${producerId})}"
+              method="post">
+
+            <div class="mb-3">
+                <label for="producerName" class="form-label">
+                    Producer Name
+                    <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       id="producerName"
+                       th:field="*{producerName}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('producerName')} ? 'is-invalid' : ''"
+                       placeholder="Enter producer name">
+
+                <div class="invalid-feedback"
+                     th:if="${#fields.hasErrors('producerName')}"
+                     th:errors="*{producerName}">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">
+                    Address
+                    <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       id="address"
+                       th:field="*{address}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('address')} ? 'is-invalid' : ''"
+                       placeholder="Enter producer address">
+
+                <div class="invalid-feedback"
+                     th:if="${#fields.hasErrors('address')}"
+                     th:errors="*{address}">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="country" class="form-label">
+                    Country
+                    <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       id="country"
+                       th:field="*{country}"
+                       class="form-control"
+                       th:classappend="${#fields.hasErrors('country')} ? 'is-invalid' : ''"
+                       placeholder="Enter country">
+
+                <div class="invalid-feedback"
+                     th:if="${#fields.hasErrors('country')}"
+                     th:errors="*{country}">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a th:href="@{/car-producers}"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i>
+                    Save
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+</body>
+</html>

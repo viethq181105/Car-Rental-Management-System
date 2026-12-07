@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{customer-layouts/customer-layout}">
+<head>
+    <title>My Profile</title>
+</head>
+
+<body>
+<section layout:fragment="content">
+
+    <div class="admin-page-heading mb-4">
+        <div>
+            <h2 class="mb-1">My Profile</h2>
+            <p class="text-muted mb-0">View your personal account and driving license details</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary" th:href="@{/customer/cars}">
+                <i class="bi bi-car-front me-1"></i> Browse Cars
+            </a>
+            <a class="btn btn-primary" th:href="@{/customer/profile/edit}">
+                <i class="bi bi-pencil-square me-1"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-success alert-dismissible fade show" th:if="${successMessage}">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="admin-card text-center p-4">
+                <div class="avatar bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                     style="width: 80px; height: 80px; font-size: 32px; font-weight: 600;">
+                    <span th:text="${#strings.substring(profile.fullName(), 0, 1)}">C</span>
+                </div>
+                <h4 class="mb-1" th:text="${profile.fullName()}">Customer Name</h4>
+                <p class="text-muted mb-3" th:text="${profile.email()}">customer@example.com</p>
+                <div class="badge bg-light text-primary border border-primary px-3 py-2">
+                    Customer Account
+                </div>
+
+                <div class="mt-4 pt-3 border-top text-start">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Customer ID:</span>
+                        <strong th:text="${profile.customerId()}"></strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Mobile:</span>
+                        <strong th:text="${profile.mobile()}"></strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="admin-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 text-primary">
+                        <i class="bi bi-person-lines-fill me-2"></i>Personal Information
+                    </h5>
+                </div>
+                <table class="table table-bordered align-middle mb-0">
+                    <tbody>
+                    <tr>
+                        <th class="bg-light" style="width: 35%">Full Name</th>
+                        <td th:text="${profile.fullName()}"></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Email Address</th>
+                        <td th:text="${profile.email()}"></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Mobile Number</th>
+                        <td th:text="${profile.mobile()}"></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Birthday</th>
+                        <td th:text="${profile.birthday()}"></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Identity Card (CCCD)</th>
+                        <td th:text="${profile.identityCard()}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 text-primary">
+                        <i class="bi bi-card-heading me-2"></i>Driving Licence Information
+                    </h5>
+                </div>
+                <table class="table table-bordered align-middle mb-0">
+                    <tbody>
+                    <tr>
+                        <th class="bg-light" style="width: 35%">Licence Number</th>
+                        <td th:text="${profile.licenceNumber()}"></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Licence Issued Date</th>
+                        <td th:text="${profile.licenceDate()}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

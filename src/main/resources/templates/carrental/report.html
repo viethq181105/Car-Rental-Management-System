@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin-layouts/admin-layout}">
+
+<body>
+<section layout:fragment="content">
+
+    <div class="mb-4">
+        <h2 class="mb-1">Rental Transaction Report</h2>
+        <p class="text-muted mb-0">View rental transactions within a date range</p>
+    </div>
+
+    <div class="admin-card mb-4">
+        <form th:action="@{/car-rentals/report}" method="get">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label">Start Date</label>
+                    <input type="date"
+                           name="startDate"
+                           class="form-control"
+                           th:value="${startDate}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">End Date</label>
+                    <input type="date"
+                           name="endDate"
+                           class="form-control"
+                           th:value="${endDate}">
+                </div>
+
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search me-1"></i>
+                        Generate Report
+                    </button>
+
+                    <a th:href="@{/car-rentals/report}" class="btn btn-light">
+                        Reset
+                    </a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Rental Transactions</h5>
+            <span class="text-muted"
+                  th:if="${rentals != null}"
+                  th:text="${rentals.size() + ' transactions'}">
+            </span>
+        </div>
+
+        <div class="table-responsive admin-table-wrapper">
+            <table class="table admin-table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Car</th>
+                    <th>Pickup Date</th>
+                    <th>Return Date</th>
+                    <th>Rent Price</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:if="${rentals == null}">
+                    <td colspan="7" class="text-center text-muted py-4">
+                        Select a date range to generate the report.
+                    </td>
+                </tr>
+
+                <tr th:if="${rentals != null and #lists.isEmpty(rentals)}">
+                    <td colspan="7" class="text-center text-muted py-4">
+                        No rental transactions found in this date range.
+                    </td>
+                </tr>
+
+                <tr th:each="rental : ${rentals}">
+                    <td th:text="${rental.carRentId()}"></td>
+                    <td th:text="${rental.customerName()}"></td>
+                    <td th:text="${rental.carName()}"></td>
+                    <td th:text="${rental.pickupDate()}"></td>
+                    <td th:text="${rental.returnDate()}"></td>
+                    <td th:text="${#numbers.formatDecimal(rental.rentPrice(), 0, 'COMMA', 0, 'POINT')}"></td>
+                    <td th:text="${rental.status()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a th:href="@{/car-rentals}" class="btn btn-light">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Rentals
+        </a>
+    </div>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{customer-layouts/customer-layout}">
+<head>
+    <title>Available Cars</title>
+</head>
+
+<body>
+<section layout:fragment="content">
+
+    <div class="admin-page-heading mb-4">
+        <div>
+            <h2 class="mb-1">Available Cars for Rent</h2>
+            <p class="text-muted mb-0">Browse and select high quality vehicles available for booking</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary" th:href="@{/customer/rentals}">
+                <i class="bi bi-clock-history me-1"></i> Rental History
+            </a>
+            <a class="btn btn-primary" th:href="@{/customer/rentals/new}">
+                <i class="bi bi-calendar-plus-fill me-1"></i> Rent Cars Now
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-info d-flex align-items-center" th:if="${#lists.isEmpty(cars)}">
+        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+        <span>There are currently no available cars ready for rent. Please check back later!</span>
+    </div>
+
+    <div class="row g-4" th:unless="${#lists.isEmpty(cars)}">
+        <div class="col-md-6 col-xl-4" th:each="car : ${cars}">
+            <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-light text-primary border border-primary px-2 py-1"
+                              th:text="${car.producerName()}">Producer</span>
+                        <span class="badge bg-success">Available</span>
+                    </div>
+
+                    <h4 class="card-title fw-bold text-primary mb-3" th:text="${car.carName()}">Car Name</h4>
+
+                    <div class="text-muted small mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-calendar3 me-2 text-secondary"></i>
+                            <span>Model Year: <strong th:text="${car.carModelYear()}">2023</strong></span>
+                        </div>
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-people me-2 text-secondary"></i>
+                            <span>Capacity: <strong th:text="${car.capacity()}">5</strong> seats</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-tag me-2 text-secondary"></i>
+                            <span>Daily Price: <strong class="text-success fs-6"
+                                  th:text="${#numbers.formatDecimal(car.rentPrice(), 0, 'COMMA', 0, 'POINT')} + ' VND'"></strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-top d-flex gap-2">
+                    <a class="btn btn-outline-primary w-50" th:href="@{/customer/cars/{id}(id=${car.carId()})}">
+                        <i class="bi bi-eye me-1"></i> Details
+                    </a>
+                    <a class="btn btn-primary w-50" th:href="@{/customer/rentals/new}">
+                        <i class="bi bi-key me-1"></i> Rent
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

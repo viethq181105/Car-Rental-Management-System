@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin-layouts/admin-layout}">
+<head>
+    <title>Car Details</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="admin-page-heading">
+        <div>
+            <h1>Car Details</h1>
+            <p class="admin-page-subtitle">View complete information about this car.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/cars}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+            <a th:href="@{/cars/edit/{id}(id=${car.carId})}" class="btn btn-primary">
+                <i class="bi bi-pencil me-1"></i> Edit
+            </a>
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Car ID</dt><dd class="col-sm-7" th:text="${car.carId}"></dd>
+                    <dt class="col-sm-5">Car Name</dt><dd class="col-sm-7" th:text="${car.carName}"></dd>
+                    <dt class="col-sm-5">Model Year</dt><dd class="col-sm-7" th:text="${car.carModelYear}"></dd>
+                    <dt class="col-sm-5">Color</dt><dd class="col-sm-7" th:text="${car.color}"></dd>
+                    <dt class="col-sm-5">Capacity</dt><dd class="col-sm-7" th:text="${car.capacity}"></dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Producer</dt><dd class="col-sm-7" th:text="${car.producerName}"></dd>
+                    <dt class="col-sm-5">Import Date</dt><dd class="col-sm-7" th:text="${car.importDate}"></dd>
+                    <dt class="col-sm-5">Rent Price</dt><dd class="col-sm-7" th:text="${car.rentPrice}"></dd>
+                    <dt class="col-sm-5">Status</dt><dd class="col-sm-7"><span class="badge bg-info text-dark" th:text="${car.status}"></span></dd>
+                </dl>
+            </div>
+            <div class="col-12">
+                <hr>
+                <h6>Description</h6>
+                <p class="mb-0" th:text="${car.description}"></p>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

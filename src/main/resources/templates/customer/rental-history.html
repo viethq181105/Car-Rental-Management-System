@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{customer-layouts/customer-layout}">
+<head>
+    <title>My Rental History</title>
+</head>
+
+<body>
+<section layout:fragment="content">
+
+    <div class="admin-page-heading mb-4">
+        <div>
+            <h2 class="mb-1">My Rental History</h2>
+            <p class="text-muted mb-0">Track all your past and active car rental transactions</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary" th:href="@{/customer/profile}">
+                <i class="bi bi-person me-1"></i> My Profile
+            </a>
+            <a class="btn btn-primary" th:href="@{/customer/cars}">
+                <i class="bi bi-car-front me-1"></i> Browse Cars
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-success alert-dismissible fade show" th:if="${successMessage}">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="alert alert-info d-flex align-items-center" th:if="${#lists.isEmpty(rentals)}">
+        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+        <span>You have no rental transactions yet. Start exploring cars and book your first trip!</span>
+    </div>
+
+    <div class="admin-card" th:unless="${#lists.isEmpty(rentals)}">
+        <div class="table-responsive admin-table-wrapper">
+            <table class="table admin-table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Rental ID</th>
+                    <th>Car</th>
+                    <th>Pickup Date</th>
+                    <th>Return Date</th>
+                    <th>Rent Price</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td>
+                        <span class="fw-bold" th:text="'#' + ${rental.carRentId()}"></span>
+                    </td>
+                    <td>
+                        <strong class="text-primary" th:text="${rental.carName()}">Toyota Camry</strong>
+                    </td>
+                    <td>
+                        <span th:text="${#temporals.format(rental.pickupDate(), 'dd/MM/yyyy')}"></span>
+                    </td>
+                    <td>
+                        <span th:text="${#temporals.format(rental.returnDate(), 'dd/MM/yyyy')}"></span>
+                    </td>
+                    <td>
+                        <span class="text-success fw-bold"
+                              th:text="${#numbers.formatDecimal(rental.rentPrice(), 0, 'COMMA', 0, 'POINT')} + ' VND'"></span>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${rental.status() == 'ACTIVE' or rental.status() == 'RENTING'} ? 'bg-success' : (${rental.status() == 'CANCELLED'} ? 'bg-danger' : 'bg-primary')"
+                              th:text="${rental.status()}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>
